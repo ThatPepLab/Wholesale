@@ -1,19 +1,6 @@
 [
   {
     "product": "GHK-Cu",
-    "strength": "50mg",
-    "sku": "",
-    "category": "Skin, Hair & Beauty",
-    "quantity": 0,
-    "moreOnWay": true,
-    "incomingQuantity": 20,
-    "expectedArrival": "2026-11-06",
-    "internalOnly": false,
-    "id": "ghk-cu--50mg",
-    "updatedAt": "2026-10-23T21:44:24.979Z"
-  },
-  {
-    "product": "GHK-Cu",
     "strength": "100mg",
     "quantity": 5,
     "id": "ghk-cu--100mg",
@@ -31,12 +18,12 @@
     "strength": "70mg",
     "sku": "",
     "category": "Recovery & Repair",
-    "quantity": 0,
-    "moreOnWay": true,
-    "incomingQuantity": 10,
-    "expectedArrival": "2026-11-06",
+    "quantity": 5,
+    "moreOnWay": false,
+    "incomingQuantity": 0,
+    "expectedArrival": "",
     "internalOnly": false,
-    "updatedAt": "2026-10-23T21:43:59.843Z"
+    "updatedAt": "2026-11-30T14:25:15.481Z"
   },
   {
     "id": "glp-3rt--10mg",
@@ -44,12 +31,12 @@
     "strength": "10mg",
     "sku": "",
     "category": "Weight Loss",
-    "quantity": 41,
+    "quantity": 15,
     "moreOnWay": false,
     "incomingQuantity": 0,
     "expectedArrival": "",
-    "updatedAt": "2026-10-23T21:42:13.985Z",
-    "internalOnly": false
+    "internalOnly": false,
+    "updatedAt": "2026-11-30T14:24:51.067Z"
   },
   {
     "id": "glp-3rt--20mg",
@@ -57,64 +44,12 @@
     "strength": "20mg",
     "sku": "",
     "category": "Weight Loss",
-    "quantity": 18,
-    "moreOnWay": true,
-    "incomingQuantity": 50,
-    "expectedArrival": "2026-11-06",
-    "internalOnly": false,
-    "updatedAt": "2026-10-23T21:42:48.067Z"
-  },
-  {
-    "product": "GLP-3RT",
-    "strength": "30mg",
-    "sku": "",
-    "category": "Weight Loss",
-    "quantity": 0,
-    "moreOnWay": true,
-    "incomingQuantity": 50,
-    "expectedArrival": "2026-11-06",
-    "internalOnly": false,
-    "id": "glp-3rt--30mg",
-    "updatedAt": "2026-10-23T21:43:35.834Z"
-  },
-  {
-    "product": "HGH 191AA",
-    "strength": "15iu",
-    "sku": "",
-    "category": "Growth & Performance",
-    "quantity": 3,
-    "moreOnWay": false,
-    "incomingQuantity": 0,
-    "expectedArrival": "",
-    "id": "hgh-191aa--15iu",
-    "updatedAt": "2026-10-23T21:44:55.359Z",
-    "internalOnly": false
-  },
-  {
-    "product": "HGH 191AA",
-    "strength": "36iu",
-    "sku": "",
-    "category": "Growth & Performance",
     "quantity": 5,
     "moreOnWay": false,
     "incomingQuantity": 0,
     "expectedArrival": "",
-    "id": "hgh-191aa--36iu",
-    "updatedAt": "2026-09-14T20:19:37.220Z",
-    "internalOnly": false
-  },
-  {
-    "id": "klow--80mg",
-    "product": "KLOW",
-    "strength": "80mg",
-    "sku": "",
-    "category": "Recovery & Repair",
-    "quantity": 0,
-    "moreOnWay": true,
-    "incomingQuantity": 10,
-    "expectedArrival": "2026-11-06",
     "internalOnly": false,
-    "updatedAt": "2026-10-23T21:45:02.871Z"
+    "updatedAt": "2026-11-30T14:24:33.644Z"
   },
   {
     "product": "MOTS-C",
@@ -128,19 +63,6 @@
     "expectedArrival": "",
     "updatedAt": "2026-10-23T21:45:08.766Z",
     "internalOnly": false
-  },
-  {
-    "product": "PT-141",
-    "strength": "10mg",
-    "sku": "",
-    "category": "Sexual & Hormone",
-    "quantity": 0,
-    "moreOnWay": true,
-    "incomingQuantity": 10,
-    "expectedArrival": "2026-11-06",
-    "internalOnly": false,
-    "id": "pt-141--10mg",
-    "updatedAt": "2026-10-26T18:35:01.549Z"
   },
   {
     "product": "SELANK",
@@ -170,14 +92,14 @@
   {
     "product": "TESAMORELIN",
     "strength": "10mg",
-    "quantity": 20,
+    "quantity": 17,
     "id": "tesamorelin--10mg",
     "sku": "",
     "category": "",
     "moreOnWay": false,
     "incomingQuantity": 0,
     "expectedArrival": "",
-    "updatedAt": "2026-10-23T21:45:15.051Z",
+    "updatedAt": "2026-11-30T14:21:07.424Z",
     "internalOnly": false
   },
   {
@@ -194,42 +116,16 @@
     "internalOnly": true
   },
   {
-    "product": "Tirzepatide",
-    "strength": "15mg",
-    "sku": "",
-    "category": "Weight Loss",
-    "quantity": 10,
-    "moreOnWay": false,
-    "incomingQuantity": 0,
-    "expectedArrival": "",
-    "id": "tirzepatide--15mg",
-    "updatedAt": "2026-08-21T21:54:52.008Z",
-    "internalOnly": false
-  },
-  {
-    "product": "Tirzepatide",
-    "strength": "20mg",
-    "sku": "",
-    "category": "Weight Loss",
-    "quantity": 7,
-    "moreOnWay": false,
-    "incomingQuantity": 0,
-    "expectedArrival": "",
-    "id": "tirzepatide--20mg",
-    "updatedAt": "2026-08-25T20:39:14.935Z",
-    "internalOnly": false
-  },
-  {
     "product": "Wolverine",
     "strength": "10mg",
     "sku": "",
     "category": "Recovery & Repair",
-    "quantity": 8,
+    "quantity": 4,
     "moreOnWay": false,
     "incomingQuantity": 0,
     "expectedArrival": "",
     "internalOnly": false,
     "id": "wolverine--10mg",
-    "updatedAt": "2026-10-26T17:30:15.854Z"
+    "updatedAt": "2026-11-30T14:22:41.045Z"
   }
 ]
