@@ -1,4 +1,4 @@
-name: Sync prices from TPLPrice
+name: Deploy Wholesale to GitHub Pages
 
 on:
   push:
@@ -14,22 +14,20 @@ on:
       - "msrp.css"
       - "tier-pricing.css"
       - "cart.css"
-  schedule:
-    - cron: "2-59/5 * * * *"
   workflow_dispatch:
 
 permissions:
   actions: read
-  contents: write
+  contents: read
   pages: write
   id-token: write
 
 concurrency:
-  group: wholesale-price-sync
+  group: wholesale-pages
   cancel-in-progress: false
 
 jobs:
-  sync-and-deploy:
+  deploy:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -37,36 +35,6 @@ jobs:
     steps:
       - name: Check out Wholesale
         uses: actions/checkout@v6
-
-      - name: Check out TPLPrice
-        uses: actions/checkout@v6
-        with:
-          repository: ThatPepLab/TPLPrice
-          path: _tplprice
-
-      - name: Rebuild public catalog
-        run: node sync-catalog.mjs _tplprice/index.html catalog-data.json
-
-      - name: Save changed prices
-        id: changes
-        shell: bash
-        run: |
-          if git diff --quiet -- catalog-data.json; then
-            echo "updated=false" >> "$GITHUB_OUTPUT"
-          else
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add catalog-data.json
-            git commit -m "Sync wholesale prices from TPLPrice"
-            # Another repository update may land while this job is running.
-            # Rebase once before pushing so a harmless concurrent commit does not fail the sync.
-            git pull --rebase origin main
-            git push
-            echo "updated=true" >> "$GITHUB_OUTPUT"
-          fi
-
-      - name: Remove private source checkout
-        run: rm -rf _tplprice
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
