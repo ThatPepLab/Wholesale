@@ -9,7 +9,7 @@ function unlockSite() { document.body.classList.remove("site-locked"); accessGat
 if (sessionStorage.getItem("tplWholesaleAccess") === "granted") unlockSite();
 accessForm.addEventListener("submit", async (event) => { event.preventDefault(); accessError.textContent = ""; accessButton.disabled = true; if (await accessDigest(accessPassword.value) === accessHash) { sessionStorage.setItem("tplWholesaleAccess", "granted"); unlockSite(); } else { accessError.textContent = "Incorrect password."; accessPassword.select(); } accessButton.disabled = false; });
 
-const state = { products: [], selectedProduct: null, selectedStrength: "", cart: [], inventory: new Map(), incoming: new Map() };
+const state = { products: [], catalogProducts: [], inventoryPrices: new Map(), selectedProduct: null, selectedStrength: "", cart: [], inventory: new Map(), incoming: new Map() };
 const search = document.querySelector("#search");
 const suggestions = document.querySelector("#suggestions");
 const categorySelect = document.querySelector("#category");
@@ -34,7 +34,7 @@ const submitOrder = document.querySelector("#submit-order");
 const downloadCartPdf = document.querySelector("#download-cart-pdf");
 const formStatus = document.querySelector("#form-status");
 const changeProduct = document.querySelector("#change-product");
-const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
+const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", minimumFractionDigits: 0, maximumFractionDigits: 2 });
 const PDF_QR = { supplies: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAM0AAADNAQAAAAAzx8nEAAAB+0lEQVR42u1YMW7kMBDjrBaQO/kH8kdi7bcCOLGSzb9i331E+sG4kwHbvGIv16W1isuUnoYgKQ5oIb6Z9YJv52f1n6wWEbksMYPtR5bQ7iIi8XyEIzm5K1aTo7dzjp7UCkTt0gDPnfv0L91yASCXanp9eEjm7A4XK9pmYVpesYcltLXca1iAN7HvMKn5rQCPGjDeRG4YfAPsnZ2WmEXak2GAf+dOe7jNF/n6UCqwIe3erSbbZCcgN1hq5EayVDODfpWG7f54tWeLogMg3MADg7ezGtq5higAd7n61aiZ15uLWG9niwJSR9pZRyLo4EtQQ4Sz2QDJOxHIZGeS6F30pcd4PozNF+HmS+/uqQRGbw9XgQ3SkveEwA0IChSpIIoaFtEBJO+Jk7snSz1fFB18CWQqcEz2cBFFasAYUxE1qQjv5EwmO7kqudE8+ZfOHkBu+iVivVVJUW8njLSTY4KoYeldDYsmewBA4OZ5uOhZyaIABlgqPEQNgSreyKTCA25D6d0GSI5VLiwcE3oMnhOAWin6MMjkIkrQkXY6+6Z8tTYA6yvgwXbvAFfl0HNWwM46pgKMRJWbMsDOavi4tUEBBB1rpCiAIa9BIppfMKxY9vfOTu6aS+9WKad7419rAyB5e7Dh3mu1Nnf16w0APyXm8nR2a5OfX3A/q2/mD0d+fuO8hiSrAAAAAElFTkSuQmCC", reorder: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAM0AAADNAQAAAAAzx8nEAAACFklEQVR42u1YMY7kIBCsNpYgY37AfGTt3Wet5JU98kqb3Isusv0S/APIsGS7LvDoLtoUgttOQHRSQFFdjRDfxFbh2/hJ/SepKCIVDtlEhtXwdoiIDPkR9uQUR48Gny4tgCNDgYM6xACfDgveBRIAqXJfSv0c7QB9VgAQfxXgRv1van6Hm0MTS7FXMQHHfXu1+7XIswSMh8hr3KGnOMAswCpyywwDfMaO1EB5Tva5kHLDGJCEg9MMcKkNPTnZ/DBCT31CeT0HALA7koQ+L4wKwCew2K0F3e44QXnTlKDo+x3tWiMham/atUZiGYom4XgRUzMojzY3RSsgyt00cV/NEmsA6MBHidMYqWfSa3KAnkMHzgUebMBTMkgyNYBLUko3QgfN0BMAHKQEN+jNy+3Lb6/2yQ285LY9IDk4wI7UDJ3jzAE6u4pW1/abuEla8DWDN0U0Mb8JjKPXYwAM7NZC1n3dFPNfyqVXoyeDoj7t7sgCNcXuLi1xd1IBK5ZYrya7mF+2x7y4euVkP1pIUD6+hfwqGjpAgvJJuINzAPRZwG+QJIPy+kQHNOiJxpYobSKV/bhvb9Q+Acf9MkD53Rfn0FOfdgdP9Cwi5jjEwNaIVRwcFjxET6W67Pgh+oSaIaSPbe6a8rdrU7s0ONq1nY57aqdSXVu36jEA+iHaG+SuKZftgXBwerKjT429zFheisrPF9xP6pv4A9r2b7AcxltOAAAAAElFTkSuQmCC" };
 const PDF_QR_URLS = { supplies: "https://thatpeplab.github.io/Supplies/", reorder: "https://thatpeplab.github.io/Wholesale/" };
 const pdfText = (value) => String(value ?? "").replace(/[–—]/g, "-").replace(/×/g, "x").replace(/[^\x20-\x7E]/g, "");
@@ -65,13 +65,55 @@ const packageUnit = (item) => item?.packageUnit === "tablet" ? "Tablet" : item?.
 const packLabel = (item) => packageUnit(item) === "Pen" ? `${packSize(item)} Pen` : `${packSize(item)} ${packageUnit(item)} ${packageUnit(item) === "Tablet" ? "Pack" : packSize(item) === 2 ? "Pack" : "Kit"}`;
 const perUnitLabel = (item) => packageUnit(item) === "Tablet" ? "per tablet" : packageUnit(item) === "Pen" ? "each" : "per vial";
 
+const excludedProduct = /botulin|botox|ricin|abrin|saxitoxin|tetrodotoxin|staphylococcal enterotoxin/i;
+const productKey = (name) => String(name).trim().toLowerCase();
+const isStandardVial = (product, item) => packageUnit(item) === "Vial" && !/^BAC Water$/i.test(product);
+
+function wholesaleOptions(product, strength) {
+  const item = catalogItem(product, strength);
+  if (!item) return [];
+  if (!isStandardVial(product.name, item)) return [item];
+  const prices = state.inventoryPrices.get(stockKey(product.name, strength))?.prices;
+  const fullPrice = prices?.ten ?? Number(item.price);
+  if (packSize(item) !== 10 || !Number.isFinite(fullPrice) || fullPrice <= 0) return [];
+  return [
+    { ...item, packSize: 10, price: fullPrice },
+    { ...item, packSize: 5, price: prices?.five ?? Math.round(fullPrice * 50) / 100 }
+  ];
+}
+
+function syncWholesaleCatalog() {
+  const products = new Map(state.catalogProducts.map((product) => [productKey(product.name), product]));
+  for (const entry of state.inventoryPrices.values()) {
+    const key = productKey(entry.product);
+    const product = products.get(key) || { name: entry.product, items: [] };
+    const match = product.items.find((item) => stockKey(product.name, item.strength) === stockKey(entry.product, entry.strength));
+    if (match) continue;
+    products.set(key, { ...product, items: [...product.items, { strength: entry.strength, packSize: 10, packageUnit: "vial" }] });
+  }
+  state.products = [...products.values()];
+  if (state.selectedProduct) {
+    state.selectedProduct = products.get(productKey(state.selectedProduct.name)) || null;
+    if (!state.selectedProduct) selection.hidden = true;
+  }
+  const previousCategory = categorySelect.value;
+  const names = [...new Set(state.products.map((product) => categoryFor(product.name)))].sort();
+  categorySelect.innerHTML = '<option value="all">All categories</option>' + names.map((name) => `<option value="${escapeHtml(name)}">${escapeHtml(name)}</option>`).join("");
+  categorySelect.value = names.includes(previousCategory) ? previousCategory : "all";
+  renderCatalog();
+  renderInStockSection();
+  renderComingSoonSection();
+  if (state.selectedProduct) renderPrice();
+}
+
 function renderInStockSection() {
   const groups = new Map();
   const items = [];
   for (const product of state.products) {
     for (const strength of productStrengths(product)) {
       const quantity = stockQuantity(product.name, strength);
-      const item = catalogItem(product, strength), size = packSize(item), kits = Math.floor(quantity / size);
+      const item = wholesaleOptions(product, strength).find((option) => quantity >= packSize(option));
+      const kits = item ? Math.floor(quantity / packSize(item)) : 0;
       if (kits > 0) items.push({ product, item, category: categoryFor(product.name), strength, quantity, kits });
     }
   }
@@ -100,7 +142,9 @@ function renderComingSoonSection() {
     for (const strength of productStrengths(product)) {
       const incoming = incomingInventory(product.name, strength);
       if (!incoming) continue;
-      const item = catalogItem(product, strength), size = packSize(item), kits = Math.floor(incoming.incomingQuantity / size);
+      const options = wholesaleOptions(product, strength);
+      const item = options.find((option) => incoming.incomingQuantity >= packSize(option)) || options[0];
+      const kits = item ? Math.floor(incoming.incomingQuantity / packSize(item)) : 0;
       items.push({ product, item, category: categoryFor(product.name), strength, kits, ...incoming });
     }
   }
@@ -135,9 +179,15 @@ async function refreshInventory() {
     const entries = await fetchInventoryEntries();
     const next = new Map();
     const incoming = new Map();
+    const inventoryPrices = new Map();
     for (const entry of Array.isArray(entries) ? entries : []) {
-      if (!entry.product || !entry.strength) continue;
+      if (!entry.product || !entry.strength || excludedProduct.test(entry.product)) continue;
       const key = stockKey(entry.product, entry.strength);
+      const prices = entry.wholesalePrices;
+      if (entry.internalOnly !== true && isStandardVial(entry.product, {}) &&
+          Number.isFinite(prices?.five) && prices.five > 0 && Number.isFinite(prices.ten) && prices.ten >= prices.five) {
+        inventoryPrices.set(key, { product: entry.product, strength: entry.strength, prices });
+      }
       const quantity = Math.max(0, Math.floor(Number(entry.quantity) || 0));
       if (quantity > 0) next.set(key, quantity);
       if (entry.moreOnWay === true) incoming.set(key, {
@@ -147,9 +197,8 @@ async function refreshInventory() {
     }
     state.inventory = next;
     state.incoming = incoming;
-    renderInStockSection();
-    renderComingSoonSection();
-    if (state.selectedProduct) renderPrice();
+    state.inventoryPrices = inventoryPrices;
+    syncWholesaleCatalog();
   } catch (error) {
     console.warn("Inventory check failed", error);
   }
@@ -212,13 +261,13 @@ function kitCard(item, localKits) {
   const usAvailable = item.usAvailable || localKits > 0;
   const coa = window.COARegistry?.markup(state.selectedProduct?.name, item.strength) || "";
   const label = packLabel(item);
-  return `<article class="kit-card single-kit-card">${usAvailable ? `<div class="us-available-strip">US Available${localKits > 0 ? ` · ${localKits} local ${label.toLowerCase()}${localKits === 1 ? "" : "s"}` : ""}</div>` : item.restocksQuickly ? `<div class="us-available-strip">Out of stock · Restocks quickly</div>` : ""}<div class="kit-card-body"><p class="kit-label">${label}</p><p class="kit-price">${money.format(item.price)}</p><p class="kit-strength">${escapeHtml(item.strength)} ${perUnitLabel(item)}</p>${coa}<button class="add-cart-button" type="button" data-add-kit>Add ${label} to Cart</button></div></article>`;
+  return `<article class="kit-card single-kit-card">${usAvailable ? `<div class="us-available-strip">US Available${localKits > 0 ? ` · ${localKits} local ${label.toLowerCase()}${localKits === 1 ? "" : "s"}` : ""}</div>` : item.restocksQuickly ? `<div class="us-available-strip">Out of stock · Restocks quickly</div>` : ""}<div class="kit-card-body"><p class="kit-label">${label}</p><p class="kit-price">${money.format(item.price)}</p><p class="kit-strength">${escapeHtml(item.strength)} ${perUnitLabel(item)}</p>${coa}<button class="add-cart-button" type="button" data-add-kit="${packSize(item)}">Add ${label} to Cart</button></div></article>`;
 }
 function renderPrice() {
   if (!state.selectedProduct || !state.selectedStrength) return;
-  const item = state.selectedProduct.items.find((entry) => entry.strength === state.selectedStrength);
-  const completeKits = Math.floor(stockQuantity(state.selectedProduct.name, state.selectedStrength) / packSize(item));
-  prices.innerHTML = kitCard(item, completeKits);
+  const quantity = stockQuantity(state.selectedProduct.name, state.selectedStrength);
+  const options = wholesaleOptions(state.selectedProduct, state.selectedStrength);
+  prices.innerHTML = options.map((item) => kitCard(item, Math.floor(quantity / packSize(item)))).join("");
 }
 function cartSubtotal() { return state.cart.reduce((sum, item) => sum + (item.price * item.quantity), 0); }
 function orderTotal() { return state.cart.length ? cartSubtotal() + 20 : 0; }
@@ -269,11 +318,11 @@ function downloadCartPdfFile() {
   doc.save("Wholesale-Cart.pdf"); formStatus.textContent = "Cart PDF downloaded with Supplies and ReOrder QR codes.";
 }
 
-function addToCart() {
+function addToCart(size) {
   if (!state.selectedProduct || !state.selectedStrength) return;
-  const item = state.selectedProduct.items.find((entry) => entry.strength === state.selectedStrength);
+  const item = wholesaleOptions(state.selectedProduct, state.selectedStrength).find((option) => packSize(option) === size);
   if (!item) return;
-  const key = `${state.selectedProduct.name}|${item.strength}`;
+  const key = `${state.selectedProduct.name}|${item.strength}|${size}|${item.price}`;
   const existing = state.cart.find((entry) => entry.key === key);
   if (existing) existing.quantity += 1;
   else state.cart.push({ key, name: state.selectedProduct.name, strength: item.strength, packSize: packSize(item), packageUnit: item.packageUnit, price: item.price, usAvailable: item.usAvailable || stockQuantity(state.selectedProduct.name, item.strength) >= packSize(item), quantity: 1 });
@@ -289,7 +338,7 @@ categorySelect.addEventListener("change", renderCatalog);
 strengthSelect.addEventListener("change", () => { state.selectedStrength = strengthSelect.value; renderPrice(); });
 prices.addEventListener("click", (event) => {
   const addButton = event.target.closest("[data-add-kit]");
-  if (addButton) addToCart();
+  if (addButton) addToCart(Number(addButton.dataset.addKit));
 });
 downloadCartPdf.addEventListener("click", downloadCartPdfFile);
 document.querySelector(".cart-section").addEventListener("click", (event) => {
@@ -322,7 +371,29 @@ orderForm.addEventListener("submit", async (event) => {
     submitOrder.disabled = !state.cart.length;
   }
 });
-fetch(`catalog-data.json?updated=${Date.now()}`, { cache: "no-store" }).then((response) => { if (!response.ok) throw new Error("Catalog data could not be loaded."); return response.json(); }).then((products) => { state.products = products.filter((product) => !/^(?:Acetic Acid Solution|Water|phosphate buffered saline.*)$/i.test(product.name)).map((product) => { if (!/^BAC Water$/i.test(product.name)) return product; const tenMl = product.items.find((item) => /^10ml$/i.test(item.strength)) || product.items[0] || {}; return { ...product, items: [{ ...tenMl, strength: "10ml", price: 25, usAvailable: true }] }; }); const names = [...new Set(state.products.map((product) => categoryFor(product.name)))].sort(); categorySelect.insertAdjacentHTML("beforeend", names.map((name) => `<option value="${escapeHtml(name)}">${escapeHtml(name)}</option>`).join("")); renderInStockSection(); renderComingSoonSection(); renderCatalog(); }).catch(() => { prompt.hidden = false; prompt.innerHTML = "<strong>Catalog unavailable.</strong><span>Please refresh the page.</span>"; });
+fetch(`catalog-data.json?updated=${Date.now()}`, { cache: "no-store" })
+  .then((response) => {
+    if (!response.ok) throw new Error("Catalog data could not be loaded.");
+    return response.json();
+  })
+  .then((products) => {
+    state.catalogProducts = products
+      .filter((product) => !excludedProduct.test(product.name) && !/^(?:Acetic Acid Solution|Water|phosphate buffered saline.*)$/i.test(product.name))
+      .map((product) => {
+        if (/^BAC Water$/i.test(product.name)) {
+          const tenMl = product.items.find((item) => /^10ml$/i.test(item.strength)) || product.items[0] || {};
+          return { ...product, items: [{ ...tenMl, strength: "10ml", price: 25, usAvailable: true }] };
+        }
+        return { ...product, items: product.items.filter((item) => !isStandardVial(product.name, item) || packSize(item) === 10) };
+      })
+      .filter((product) => product.items.length);
+    syncWholesaleCatalog();
+  })
+  .catch(() => {
+    if (state.products.length) return;
+    prompt.hidden = false;
+    prompt.innerHTML = "<strong>Catalog unavailable.</strong><span>Please refresh the page.</span>";
+  });
 refreshInventory();
 setInterval(refreshInventory, 300000);
 renderCart();
