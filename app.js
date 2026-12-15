@@ -77,8 +77,8 @@ function wholesaleOptions(product, strength) {
   const fullPrice = prices?.ten ?? Number(item.price);
   if (packSize(item) !== 10 || !Number.isFinite(fullPrice) || fullPrice <= 0) return [];
   return [
-    { ...item, packSize: 10, price: fullPrice },
-    { ...item, packSize: 5, price: prices?.five ?? Math.round(fullPrice * 50) / 100 }
+    { ...item, packSize: 10, price: Math.ceil(fullPrice / 5) * 5 },
+    { ...item, packSize: 5, price: Math.ceil((prices?.five ?? fullPrice / 2) / 5) * 5 }
   ];
 }
 
