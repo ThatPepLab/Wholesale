@@ -23,7 +23,16 @@
     "incomingQuantity": 0,
     "expectedArrival": "",
     "internalOnly": false,
-    "updatedAt": "2026-11-30T14:25:15.481Z"
+    "retailPrices": {
+      "one": 95,
+      "five": 356.25,
+      "ten": 475
+    },
+    "wholesalePrices": {
+      "five": 235,
+      "ten": 465
+    },
+    "updatedAt": "2026-12-15T19:32:45.441Z"
   },
   {
     "id": "glp-3rt--10mg",
@@ -52,6 +61,24 @@
     "updatedAt": "2026-11-30T14:24:33.644Z"
   },
   {
+    "product": "Glutathione",
+    "strength": "600mg",
+    "sku": "",
+    "category": "Immune & Wellness",
+    "quantity": 20,
+    "moreOnWay": false,
+    "incomingQuantity": 0,
+    "expectedArrival": "",
+    "internalOnly": false,
+    "id": "glutathione--600mg",
+    "retailPrices": {
+      "one": 50,
+      "five": 187.5,
+      "ten": 250
+    },
+    "updatedAt": "2026-12-15T19:31:25.664Z"
+  },
+  {
     "product": "MOTS-C",
     "strength": "40mg",
     "quantity": 8,
@@ -63,6 +90,46 @@
     "expectedArrival": "",
     "updatedAt": "2026-10-23T21:45:08.766Z",
     "internalOnly": false
+  },
+  {
+    "product": "NAD+",
+    "strength": "1000mg",
+    "sku": "",
+    "category": "Energy & Metabolic",
+    "quantity": 10,
+    "moreOnWay": false,
+    "incomingQuantity": 0,
+    "expectedArrival": "",
+    "internalOnly": false,
+    "id": "nad--1000mg",
+    "retailPrices": {
+      "one": 65,
+      "five": 243.75,
+      "ten": 325
+    },
+    "updatedAt": "2026-12-15T19:31:33.620Z"
+  },
+  {
+    "product": "PT-141",
+    "strength": "10mg",
+    "sku": "",
+    "category": "Sexual & Hormone",
+    "quantity": 10,
+    "moreOnWay": false,
+    "incomingQuantity": 0,
+    "expectedArrival": "",
+    "internalOnly": false,
+    "id": "pt-141--10mg",
+    "retailPrices": {
+      "one": 55,
+      "five": 206.25,
+      "ten": 275
+    },
+    "wholesalePrices": {
+      "five": 100,
+      "ten": 200
+    },
+    "updatedAt": "2026-12-15T19:32:24.867Z"
   },
   {
     "product": "SELANK",
