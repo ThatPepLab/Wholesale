@@ -18,7 +18,7 @@
     "strength": "70mg",
     "sku": "",
     "category": "Recovery & Repair",
-    "quantity": 5,
+    "quantity": 4,
     "moreOnWay": false,
     "incomingQuantity": 0,
     "expectedArrival": "",
@@ -32,7 +32,7 @@
       "five": 235,
       "ten": 465
     },
-    "updatedAt": "2026-12-15T19:32:45.441Z"
+    "updatedAt": "2026-12-17T01:12:35.873Z"
   },
   {
     "id": "glp-3rt--10mg",
@@ -54,18 +54,71 @@
     "sku": "",
     "category": "Weight Loss",
     "quantity": 5,
+    "moreOnWay": true,
+    "incomingQuantity": 50,
+    "expectedArrival": "2026-12-18",
+    "internalOnly": false,
+    "retailPrices": {
+      "one": 45,
+      "three": 101.25,
+      "five": 112.5
+    },
+    "wholesalePrices": {
+      "five": 75,
+      "ten": 150
+    },
+    "updatedAt": "2026-12-17T01:13:53.665Z"
+  },
+  {
+    "product": "GLP-3RT",
+    "strength": "30mg",
+    "sku": "",
+    "category": "Weight Loss",
+    "quantity": 0,
+    "moreOnWay": true,
+    "incomingQuantity": 50,
+    "expectedArrival": "2026-12-18",
+    "internalOnly": false,
+    "id": "glp-3rt--30mg",
+    "retailPrices": {
+      "one": 50,
+      "three": 112.5,
+      "five": 125
+    },
+    "wholesalePrices": {
+      "five": 90,
+      "ten": 180
+    },
+    "updatedAt": "2026-12-17T01:14:29.635Z"
+  },
+  {
+    "product": "GLP-3RT",
+    "strength": "40mg",
+    "sku": "",
+    "category": "Weight Loss",
+    "quantity": 10,
     "moreOnWay": false,
     "incomingQuantity": 0,
     "expectedArrival": "",
     "internalOnly": false,
-    "updatedAt": "2026-11-30T14:24:33.644Z"
+    "id": "glp-3rt--40mg",
+    "retailPrices": {
+      "one": 85,
+      "three": 191.25,
+      "five": 212.5
+    },
+    "wholesalePrices": {
+      "five": 200,
+      "ten": 400
+    },
+    "updatedAt": "2026-12-17T01:15:16.621Z"
   },
   {
     "product": "Glutathione",
     "strength": "600mg",
     "sku": "",
     "category": "Immune & Wellness",
-    "quantity": 20,
+    "quantity": 19,
     "moreOnWay": false,
     "incomingQuantity": 0,
     "expectedArrival": "",
@@ -76,7 +129,7 @@
       "five": 187.5,
       "ten": 250
     },
-    "updatedAt": "2026-12-15T19:31:25.664Z"
+    "updatedAt": "2026-12-17T01:15:25.380Z"
   },
   {
     "product": "MOTS-C",
@@ -96,7 +149,7 @@
     "strength": "1000mg",
     "sku": "",
     "category": "Energy & Metabolic",
-    "quantity": 10,
+    "quantity": 9,
     "moreOnWay": false,
     "incomingQuantity": 0,
     "expectedArrival": "",
@@ -107,14 +160,14 @@
       "five": 243.75,
       "ten": 325
     },
-    "updatedAt": "2026-12-15T19:31:33.620Z"
+    "updatedAt": "2026-12-17T01:15:31.722Z"
   },
   {
     "product": "PT-141",
     "strength": "10mg",
     "sku": "",
     "category": "Sexual & Hormone",
-    "quantity": 10,
+    "quantity": 9,
     "moreOnWay": false,
     "incomingQuantity": 0,
     "expectedArrival": "",
@@ -129,7 +182,7 @@
       "five": 100,
       "ten": 200
     },
-    "updatedAt": "2026-12-15T19:32:24.867Z"
+    "updatedAt": "2026-12-17T01:15:38.315Z"
   },
   {
     "product": "SELANK",
@@ -184,20 +237,7 @@
   },
   {
     "product": "Tirzepatide",
-    "strength": "30mg",
-    "sku": "",
-    "category": "Weight Loss",
-    "quantity": 0,
-    "moreOnWay": true,
-    "incomingQuantity": 10,
-    "expectedArrival": "2026-12-07",
-    "internalOnly": false,
-    "id": "tirzepatide--30mg",
-    "updatedAt": "2026-11-30T14:27:25.463Z"
-  },
-  {
-    "product": "Tirzepatide",
-    "strength": "60mg",
+    "strength": "10mg",
     "sku": "",
     "category": "Weight Loss",
     "quantity": 10,
@@ -205,8 +245,30 @@
     "incomingQuantity": 0,
     "expectedArrival": "",
     "internalOnly": false,
-    "id": "tirzepatide--60mg",
-    "updatedAt": "2026-11-30T14:26:20.227Z"
+    "id": "tirzepatide--10mg",
+    "retailPrices": {
+      "one": 45,
+      "three": 101.25,
+      "five": 112.5
+    },
+    "wholesalePrices": {
+      "five": 75,
+      "ten": 150
+    },
+    "updatedAt": "2026-12-17T01:17:56.028Z"
+  },
+  {
+    "product": "Tirzepatide",
+    "strength": "30mg",
+    "sku": "",
+    "category": "Weight Loss",
+    "quantity": 10,
+    "moreOnWay": false,
+    "incomingQuantity": 0,
+    "expectedArrival": "",
+    "internalOnly": false,
+    "id": "tirzepatide--30mg",
+    "updatedAt": "2026-12-17T01:15:56.829Z"
   },
   {
     "product": "Wolverine",
